@@ -1,18 +1,19 @@
 # users
 
-> Version 1.0
+> Version 1.1
 
 ## Path Table
 
 | Method | Path | Description |
 | --- | --- | --- |
-| POST | [/users](#postusers) | Create New User |
-| DELETE | [/users](#deleteusers) |  |
-| GET | [/users](#getusers) |  |
-| PUT | [/users](#putusers) |  |
+| GET | [/users](#getusers) | getUsers |
+| POST | [/users/{userId}](#postusersuserid) | createUser |
+| DELETE | [/users/{userId}](#deleteusersuserid) | deleteUser |
+| GET | [/users/{userId}](#getusersuserid) | getUser |
+| PUT | [/users/{userId}](#putusersuserid) | updateUser |
 | GET | [/users/avatar](#getusersavatar) | getUserAvatar |
-| DELETE | [/users/avatar](#deleteusersavatar) |  |
-| POST | [/users/avatar](#postusersavatar) |  |
+| DELETE | [/users/avatar](#deleteusersavatar) | deleteUserAvatar |
+| POST | [/users/avatar](#postusersavatar) | createUserAvatar |
 | POST | [/users/active-status](#postusersactive-status) |  |
 | POST | [/users/deactivate-idle](#postusersdeactivate-idle) | deactivateIdleUsers |
 | GET | [/users/presence](#getuserspresence) | getUserPresence |
@@ -52,7 +53,36 @@
 
 ***
 
-### [POST]/users
+### [GET]/users
+
+- Description  
+Returns list of all user accounts.  
+
+
+#### Responses
+
+- 200 OK
+
+`application/json`
+
+```ts
+{
+  // Unique identifier for the given user.
+  id: integer
+  firstName: string
+  lastName: string
+  email: string
+  dateOfBirth?: string
+  // Set to true if the user's email has been verified.
+  emailVerified: boolean
+  // The date that the user was created.
+  createDate?: string
+}[]
+```
+
+***
+
+### [POST]/users/{userId}
 
 - Summary  
 Create New User
@@ -163,13 +193,12 @@ Create a new user.
 }
 ```
 
-- 400 Missing Required Information
-
-- 409 Email Already Taken
-
 ***
 
-### [DELETE]/users
+### [DELETE]/users/{userId}
+
+- Description  
+Deletes user with the specified `userId`
 
 #### Parameters(Query)
 
@@ -195,18 +224,10 @@ username?: string
 
 ***
 
-### [GET]/users
+### [GET]/users/{userId}
 
 - Description  
-Returns list of all user accounts.  
-  
-If `userId`/`username` is exists in query params, returns user with specified `userId`/`username`.
-
-#### Parameters(Query)
-
-```ts
-userId / username?: string
-```
+Returns user with specified `userId`.
 
 #### Responses
 
@@ -226,12 +247,33 @@ userId / username?: string
   emailVerified: boolean
   // The date that the user was created.
   createDate?: string
-}[]
+}
+```
+
+- Examples
+
+  - Example
+
+```json
+{
+  "value": {
+    "id": 142,
+    "firstName": "Alice",
+    "lastName": "Smith",
+    "email": "alice.smith@gmail.com",
+    "dateOfBirth": "1997-10-31",
+    "emailVerified": true,
+    "signUpDate": "2019-08-24"
+  }
+}
 ```
 
 ***
 
-### [PUT]/users
+### [PUT]/users/{userId}
+
+- Description  
+Updates user with the specified `userId`
 
 #### RequestBody
 
