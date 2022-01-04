@@ -6,11 +6,11 @@
 
 | Method | Path | Description |
 | --- | --- | --- |
-| GET | [/users](#getusers) |  |
+| GET | [/users](#getusers) | Get All Users |
 | POST | [/users](#postusers) | Create New User |
-| DELETE | [/users/{userId}](#deleteusersuserid) |  |
-| GET | [/users/{userId}](#getusersuserid) |  |
-| PUT | [/users/{userId}](#putusersuserid) |  |
+| DELETE | [/users/{userId}](#deleteusersuserid) | Delete user |
+| GET | [/users/{userId}](#getusersuserid) | Get User |
+| PUT | [/users/{userId}](#putusersuserid) | Update User |
 
 ## Reference Table
 
