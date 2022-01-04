@@ -1,28 +1,27 @@
 # users
 
-> Version 1.1
+> Version 1.0
 
 ## Path Table
 
 | Method | Path | Description |
 | --- | --- | --- |
-| GET | [/users](#getusers) | getUsers |
-| POST | [/users/{userId}](#postusersuserid) | createUser |
-| DELETE | [/users/{userId}](#deleteusersuserid) | deleteUser |
-| GET | [/users/{userId}](#getusersuserid) | getUser |
-| PUT | [/users/{userId}](#putusersuserid) | updateUser |
-| GET | [/users/avatar](#getusersavatar) | getUserAvatar |
-| DELETE | [/users/avatar](#deleteusersavatar) | deleteUserAvatar |
-| POST | [/users/avatar](#postusersavatar) | createUserAvatar |
-| POST | [/users/active-status](#postusersactive-status) |  |
-| POST | [/users/deactivate-idle](#postusersdeactivate-idle) | deactivateIdleUsers |
-| GET | [/users/presence](#getuserspresence) | getUserPresence |
-| GET | [/users/info](#getusersinfo) | getUsersInfo |
+| GET | [/users](#getusers) |  |
+| POST | [/users](#postusers) | Create New User |
+| DELETE | [/users/{userId}](#deleteusersuserid) |  |
+| GET | [/users/{userId}](#getusersuserid) |  |
+| PUT | [/users/{userId}](#putusersuserid) |  |
+| GET | [/users/{userId}/avatar](#getusersuseridavatar) | getUserAvatar |
+| DELETE | [/users/{userId}/avatar](#deleteusersuseridavatar) |  |
+| POST | [/users/{userId}/avatar](#postusersuseridavatar) |  |
+| POST | [/users/{userId}/active-status](#postusersuseridactive-status) |  |
+| POST | [/users/{userId}/deactivate-idle](#postusersuseriddeactivate-idle) | deactivateIdleUsers |
+| GET | [/users/{userId}/presence](#getusersuseridpresence) | getUserPresence |
 | POST | [/users/register](#postusersregister) | registerUser |
-| GET | [/users/status](#getusersstatus) | getUserStatus |
-| POST | [/users/status](#postusersstatus) | setUserStatus |
+| GET | [/users/{userId}/status](#getusersuseridstatus) | getUserStatus |
+| POST | [/users/{userId}/status](#postusersuseridstatus) | setUserStatus |
 | POST | [/users/basic-info](#postusersbasic-info) | updateOwnBasicInfo |
-| POST | [/users/create-token](#postuserscreate-token) |  |
+| POST | [/users/{userId}/create-token](#postusersuseridcreate-token) |  |
 | GET | [/users/preferences](#getuserspreferences) | getUserPreference |
 | POST | [/users/preferences](#postuserspreferences) | setUserPreferences |
 | POST | [/users/forgot-password](#postusersforgot-password) | forgetUserPassword |
@@ -38,10 +37,10 @@
 | POST | [/users/logout-other-clients](#postuserslogout-other-clients) | logoutOtherClients |
 | GET | [/users/autocomplete](#getusersautocomplete) | userAutocomplete |
 | POST | [/users/remove-other-tokens](#postusersremove-other-tokens) | removeOtherTokens |
-| POST | [/users/reset-e2e-key](#postusersreset-e2e-key) | resetE2EKey |
-| POST | [/users/reset-totp](#postusersreset-totp) | resetTOTP |
-| GET | [/users/teams](#getusersteams) | getUserTeams |
-| POST | [/users/logout](#postuserslogout) | logoutUser |
+| POST | [/users/{userId}/reset-e2e-key](#postusersuseridreset-e2e-key) | resetE2EKey |
+| POST | [/users/{userId}/reset-totp](#postusersuseridreset-totp) | resetTOTP |
+| GET | [/users/{userId}/teams](#getusersuseridteams) | getUserTeams |
+| POST | [/users/{userId}/logout](#postusersuseridlogout) | logoutUser |
 
 ## Reference Table
 
@@ -67,22 +66,43 @@ Returns list of all user accounts.
 
 ```ts
 {
-  // Unique identifier for the given user.
-  id: integer
-  firstName: string
-  lastName: string
-  email: string
-  dateOfBirth?: string
-  // Set to true if the user's email has been verified.
-  emailVerified: boolean
-  // The date that the user was created.
-  createDate?: string
+  user: {
+    _id: string
+    createdAt: string
+    services: {
+      password: {
+        bcrypt: string
+      }
+      email2fa: {
+        enabled: boolean
+        changedAt: string
+      }
+      email: {
+[]
+      }
+      resume: {
+[]
+      }
+    }
+[]
+    type: string
+    status: string
+    active: boolean
+[]
+    name: string
+    lastLogin: string
+    statusConnection: string
+    utcOffset: number
+    username: string
+    canViewAllInfo: boolean
+  }
+  success: boolean
 }[]
 ```
 
 ***
 
-### [POST]/users/{userId}
+### [POST]/users
 
 - Summary  
 Create New User
@@ -237,16 +257,37 @@ Returns user with specified `userId`.
 
 ```ts
 {
-  // Unique identifier for the given user.
-  id: integer
-  firstName: string
-  lastName: string
-  email: string
-  dateOfBirth?: string
-  // Set to true if the user's email has been verified.
-  emailVerified: boolean
-  // The date that the user was created.
-  createDate?: string
+  user: {
+    _id: string
+    createdAt: string
+    services: {
+      password: {
+        bcrypt: string
+      }
+      email2fa: {
+        enabled: boolean
+        changedAt: string
+      }
+      email: {
+[]
+      }
+      resume: {
+[]
+      }
+    }
+[]
+    type: string
+    status: string
+    active: boolean
+[]
+    name: string
+    lastLogin: string
+    statusConnection: string
+    utcOffset: number
+    username: string
+    canViewAllInfo: boolean
+  }
+  success: boolean
 }
 ```
 
@@ -281,18 +322,38 @@ Updates user with the specified `userId`
 
 ```ts
 {
-  userId: string
   data: {
-    // Unique identifier for the given user.
-    id: integer
-    firstName: string
-    lastName: string
-    email: string
-    dateOfBirth?: string
-    // Set to true if the user's email has been verified.
-    emailVerified: boolean
-    // The date that the user was created.
-    createDate?: string
+    user: {
+      _id: string
+      createdAt: string
+      services: {
+        password: {
+          bcrypt: string
+        }
+        email2fa: {
+          enabled: boolean
+          changedAt: string
+        }
+        email: {
+[]
+        }
+        resume: {
+[]
+        }
+      }
+[]
+      type: string
+      status: string
+      active: boolean
+[]
+      name: string
+      lastLogin: string
+      statusConnection: string
+      utcOffset: number
+      username: string
+      canViewAllInfo: boolean
+    }
+    success: boolean
   }
 }
 ```
@@ -306,16 +367,37 @@ Updates user with the specified `userId`
 ```ts
 {
   user: {
-    // Unique identifier for the given user.
-    id: integer
-    firstName: string
-    lastName: string
-    email: string
-    dateOfBirth?: string
-    // Set to true if the user's email has been verified.
-    emailVerified: boolean
-    // The date that the user was created.
-    createDate?: string
+    user: {
+      _id: string
+      createdAt: string
+      services: {
+        password: {
+          bcrypt: string
+        }
+        email2fa: {
+          enabled: boolean
+          changedAt: string
+        }
+        email: {
+[]
+        }
+        resume: {
+[]
+        }
+      }
+[]
+      type: string
+      status: string
+      active: boolean
+[]
+      name: string
+      lastLogin: string
+      statusConnection: string
+      utcOffset: number
+      username: string
+      canViewAllInfo: boolean
+    }
+    success: boolean
   }
   success: boolean
 }
@@ -323,16 +405,10 @@ Updates user with the specified `userId`
 
 ***
 
-### [GET]/users/avatar
+### [GET]/users/{userId}/avatar
 
 - Summary  
 getUserAvatar
-
-#### Parameters(Query)
-
-```ts
-userId / username: string
-```
 
 #### Responses
 
@@ -362,7 +438,7 @@ userId / username: string
 
 ***
 
-### [DELETE]/users/avatar
+### [DELETE]/users/{userId}/avatar
 
 - Description  
 Resets avatar of user with specified `userId` / `username`. If specified `userId` is not the callers and the caller does not have permissions to reset other users' avatar, access is denied.
@@ -404,7 +480,7 @@ userId / username: string
 
 ***
 
-### [POST]/users/avatar
+### [POST]/users/{userId}/avatar
 
 - Description  
 Sets avatar picture for user with specified `userId` / `username`. If no user is specified, sets avatar for caller.
@@ -494,7 +570,7 @@ Sets avatar picture for user with specified `userId` / `username`. If no user is
 
 ***
 
-### [POST]/users/active-status
+### [POST]/users/{userId}/active-status
 
 - Description  
 Sets the active status of the user.
@@ -505,7 +581,6 @@ Sets the active status of the user.
 
 ```ts
 {
-  userId: string
   activeStatus: boolean
   confirmRelinquish: boolean
 }
@@ -520,16 +595,37 @@ Sets the active status of the user.
 ```ts
 {
   user: {
-    // Unique identifier for the given user.
-    id: integer
-    firstName: string
-    lastName: string
-    email: string
-    dateOfBirth?: string
-    // Set to true if the user's email has been verified.
-    emailVerified: boolean
-    // The date that the user was created.
-    createDate?: string
+    user: {
+      _id: string
+      createdAt: string
+      services: {
+        password: {
+          bcrypt: string
+        }
+        email2fa: {
+          enabled: boolean
+          changedAt: string
+        }
+        email: {
+[]
+        }
+        resume: {
+[]
+        }
+      }
+[]
+      type: string
+      status: string
+      active: boolean
+[]
+      name: string
+      lastLogin: string
+      statusConnection: string
+      utcOffset: number
+      username: string
+      canViewAllInfo: boolean
+    }
+    success: boolean
   }
   success: boolean
 }
@@ -547,7 +643,7 @@ Sets the active status of the user.
 
 ***
 
-### [POST]/users/deactivate-idle
+### [POST]/users/{userId}/deactivate-idle
 
 - Summary  
 deactivateIdleUsers
@@ -558,12 +654,6 @@ Deactivates user accounts that have been idle the the specified amount of days.
 Optional: Deactivate user accounts with a specified `role`.  
   
 Returns: Count of deactivated accounts.
-
-#### Parameters(Query)
-
-```ts
-userId / username: string
-```
 
 #### RequestBody
 
@@ -601,7 +691,7 @@ userId / username: string
 
 ***
 
-### [GET]/users/presence
+### [GET]/users/{userId}/presence
 
 - Summary  
 getUserPresence
@@ -610,10 +700,6 @@ getUserPresence
 Returns presence of user with specified `userId` / `username`. If no user is specified, returns all users' presence.
 
 #### Parameters(Query)
-
-```ts
-userId / username?: string
-```
 
 ```ts
 from?: string
@@ -633,222 +719,6 @@ from?: string
 ```
 
 #### Responses
-
-***
-
-### [GET]/users/info
-
-- Summary  
-getUsersInfo
-
-- Description  
-Returns user info of user with specified `userId`/`username`.  
-The returned user info is determined by the caller's role.  
-  
-Optional: if `fields` is specified as a query parameter with `{'userRooms': 1}`, the response also returns all the rooms the user is in.
-
-#### Parameters(Query)
-
-```ts
-userId / username: string
-```
-
-```ts
-```
-
-#### Responses
-
-- 200 OK
-
-`application/json`
-
-```ts
-{
-  user: {
-    _id: string
-    createdAt: string
-    services: {
-      password: {
-        bcrypt: string
-      }
-      email: {
-[]
-      }
-      resume: {
-[]
-      }
-    }
-[]
-    type: string
-    status: string
-    active: boolean
-[]
-    name: string
-    lastLogin: string
-    statusConnection: string
-    utcOffset: number
-    username: string
-    avatarETag: string
-  }
-  success: boolean
-}
-```
-
-- Examples
-
-  - Example with no room fields made by regular user.
-
-```json
-{
-  "value": {
-    "user": {
-      "_id": "string",
-      "type": "string",
-      "status": "string",
-      "active": true,
-      "name": "string",
-      "utcOffset": 0,
-      "username": "string",
-      "avatarETag": "string"
-    },
-    "success": true
-  }
-}
-```
-
-  - Example with no room fields made by admin.
-
-```json
-{
-  "value": {
-    "user": {
-      "_id": "nSYqWzZ4GsKTX4dyK",
-      "createdAt": "2016-12-07T15:47:46.861Z",
-      "services": {
-        "password": {
-          "bcrypt": "..."
-        },
-        "email": {
-          "verificationTokens": [
-            {
-              "token": "...",
-              "address": "example@example.com",
-              "when": "2016-12-07T15:47:46.930Z"
-            }
-          ]
-        },
-        "resume": {
-          "loginTokens": [
-            {
-              "when": "2016-12-07T15:47:47.334Z",
-              "hashedToken": "..."
-            }
-          ]
-        }
-      },
-      "emails": [
-        {
-          "address": "example@example.com",
-          "verified": true
-        }
-      ],
-      "type": "user",
-      "status": "offline",
-      "active": true,
-      "roles": [
-        "user"
-      ],
-      "name": "Example User",
-      "lastLogin": "2016-12-08T00:22:15.167Z",
-      "statusConnection": "offline",
-      "utcOffset": 0,
-      "username": "example",
-      "avatarETag": "thwftThP3Band942S"
-    },
-    "success": true
-  }
-}
-```
-
-  - Example with room fields called by admin 
-
-```json
-{
-  "value": {
-    "user": {
-      "_id": "nSYqWzZ4GsKTX4dyK",
-      "createdAt": "2016-12-07T15:47:46.861Z",
-      "services": {
-        "password": {
-          "bcrypt": "..."
-        },
-        "email": {
-          "verificationTokens": [
-            {
-              "token": "...",
-              "address": "example@example.com",
-              "when": "2016-12-07T15:47:46.930Z"
-            }
-          ]
-        },
-        "resume": {
-          "loginTokens": [
-            {
-              "when": "2016-12-07T15:47:47.334Z",
-              "hashedToken": "..."
-            }
-          ]
-        }
-      },
-      "emails": [
-        {
-          "address": "example@example.com",
-          "verified": true
-        }
-      ],
-      "type": "user",
-      "status": "offline",
-      "active": true,
-      "roles": [
-        "user"
-      ],
-      "name": "Example User",
-      "lastLogin": "2016-12-08T00:22:15.167Z",
-      "statusConnection": "offline",
-      "utcOffset": 0,
-      "username": "example",
-      "avatarETag": "thwftThP3Band942S",
-      "rooms": [
-        {
-          "_id": "PoffwDEebAwcmS5A8",
-          "rid": "GENERAL",
-          "name": "general",
-          "t": "c",
-          "unread": 1
-        },
-        {
-          "_id": "hr93s8GcJedZbkeaH",
-          "rid": "oaqXoFLru3YLuau2J",
-          "name": "test",
-          "t": "c",
-          "unread": 1,
-          "roles": [
-            "owner"
-          ]
-        }
-      ]
-    },
-    "success": true
-  }
-}
-```
-
-`application/xml`
-
-```ts
-{
-}
-```
 
 ***
 
@@ -931,19 +801,13 @@ Registers new user with `username`, `email`, `password` and `name`.
 
 ***
 
-### [GET]/users/status
+### [GET]/users/{userId}/status
 
 - Summary  
 getUserStatus
 
 - Description  
-Returns status of user with the specified `userId` / `username`. If no `userId` / `username` exists, returns stauts or caller.
-
-#### Parameters(Query)
-
-```ts
-userId / username?: string
-```
+Returns status of user with the specified `userId`. If no `userId` exists, returns stauts or caller.
 
 #### Responses
 
@@ -977,7 +841,7 @@ userId / username?: string
 
 ***
 
-### [POST]/users/status
+### [POST]/users/{userId}/status
 
 - Summary  
 setUserStatus
@@ -1060,16 +924,37 @@ Updates caller's basic info and returns updated User.
 ```ts
 {
   user: {
-    // Unique identifier for the given user.
-    id: integer
-    firstName: string
-    lastName: string
-    email: string
-    dateOfBirth?: string
-    // Set to true if the user's email has been verified.
-    emailVerified: boolean
-    // The date that the user was created.
-    createDate?: string
+    user: {
+      _id: string
+      createdAt: string
+      services: {
+        password: {
+          bcrypt: string
+        }
+        email2fa: {
+          enabled: boolean
+          changedAt: string
+        }
+        email: {
+[]
+        }
+        resume: {
+[]
+        }
+      }
+[]
+      type: string
+      status: string
+      active: boolean
+[]
+      name: string
+      lastLogin: string
+      statusConnection: string
+      utcOffset: number
+      username: string
+      canViewAllInfo: boolean
+    }
+    success: boolean
   }
   success: boolean
 }
@@ -1098,16 +983,10 @@ Updates caller's basic info and returns updated User.
 
 ***
 
-### [POST]/users/create-token
+### [POST]/users/{userId}/create-token
 
 - Description  
 To be able to use this endpoint you must set the `ENV VAR (CREATE_TOKENS_FOR_USERS=true)`.
-
-#### Parameters(Query)
-
-```ts
-userId / username: string
-```
 
 #### Responses
 
@@ -1886,17 +1765,11 @@ removeOtherTokens
 
 ***
 
-### [POST]/users/reset-e2e-key
+### [POST]/users/{userId}/reset-e2e-key
 
 - Summary  
 resetE2EKey
 
-#### Parameters(Query)
-
-```ts
-userId / username: string
-```
-
 #### Responses
 
 - 200 OK
@@ -1911,17 +1784,11 @@ userId / username: string
 
 ***
 
-### [POST]/users/reset-totp
+### [POST]/users/{userId}/reset-totp
 
 - Summary  
 resetTOTP
 
-#### Parameters(Query)
-
-```ts
-userId / username: string
-```
-
 #### Responses
 
 - 200 OK
@@ -1936,7 +1803,7 @@ userId / username: string
 
 ***
 
-### [GET]/users/teams
+### [GET]/users/{userId}/teams
 
 - Summary  
 getUserTeams
@@ -1996,7 +1863,7 @@ Returns a list of the teams the user with the specified `userId` is in.
 
 ***
 
-### [POST]/users/logout
+### [POST]/users/{userId}/logout
 
 - Summary  
 logoutUser
@@ -2046,15 +1913,36 @@ Logout user with the specified `userId`. If no `userId`, logout caller.
 
 ```ts
 {
-  // Unique identifier for the given user.
-  id: integer
-  firstName: string
-  lastName: string
-  email: string
-  dateOfBirth?: string
-  // Set to true if the user's email has been verified.
-  emailVerified: boolean
-  // The date that the user was created.
-  createDate?: string
+  user: {
+    _id: string
+    createdAt: string
+    services: {
+      password: {
+        bcrypt: string
+      }
+      email2fa: {
+        enabled: boolean
+        changedAt: string
+      }
+      email: {
+[]
+      }
+      resume: {
+[]
+      }
+    }
+[]
+    type: string
+    status: string
+    active: boolean
+[]
+    name: string
+    lastLogin: string
+    statusConnection: string
+    utcOffset: number
+    username: string
+    canViewAllInfo: boolean
+  }
+  success: boolean
 }
 ```
