@@ -6,11 +6,11 @@
 
 | Method | Path | Description |
 | --- | --- | --- |
-| GET | [/users](#getusers) |  |
+| GET | [/users](#getusers) | Get All Users |
 | POST | [/users](#postusers) | Create New User |
-| DELETE | [/users/{userId}](#deleteusersuserid) |  |
-| GET | [/users/{userId}](#getusersuserid) |  |
-| PUT | [/users/{userId}](#putusersuserid) |  |
+| DELETE | [/users/{userId}](#deleteusersuserid) | Delete User |
+| GET | [/users/{userId}](#getusersuserid) | Get User |
+| PUT | [/users/{userId}](#putusersuserid) | Update User |
 
 ## Reference Table
 
@@ -25,6 +25,9 @@
 ***
 
 ### [GET]/users
+
+- Summary  
+Get All Users
 
 - Description  
 Returns list of all user accounts.  
@@ -190,6 +193,9 @@ Create a new user.
 
 ### [DELETE]/users/{userId}
 
+- Summary  
+Delete User
+
 - Description  
 Deletes user with the specified `userId`
 
@@ -208,6 +214,9 @@ Deletes user with the specified `userId`
 ***
 
 ### [GET]/users/{userId}
+
+- Summary  
+Get User
 
 - Description  
 Returns user with specified `userId`.
@@ -275,6 +284,9 @@ Returns user with specified `userId`.
 ***
 
 ### [PUT]/users/{userId}
+
+- Summary  
+Update User
 
 - Description  
 Updates user with the specified `userId`
