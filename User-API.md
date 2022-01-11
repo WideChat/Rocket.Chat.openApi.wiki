@@ -36,11 +36,11 @@ Returns list of all user accounts.
 #### Headers
 
 ```ts
-X-Auth-Token?: string
+X-Auth-Token: string
 ```
 
 ```ts
-X-User-Id?: string
+X-User-Id: string
 ```
 
 #### Responses
@@ -100,11 +100,11 @@ Create a new user.
 #### Headers
 
 ```ts
-X-Auth-Token?: string
+X-Auth-Token: string
 ```
 
 ```ts
-X-User-Id?: string
+X-User-Id: string
 ```
 
 #### RequestBody
@@ -224,11 +224,11 @@ Deletes user with the specified `userId`
 #### Headers
 
 ```ts
-X-Auth-Token?: string
+X-Auth-Token: string
 ```
 
 ```ts
-X-User-Id?: string
+X-User-Id: string
 ```
 
 #### Responses
@@ -256,11 +256,11 @@ Returns user with specified `userId`.
 #### Headers
 
 ```ts
-X-Auth-Token?: string
+X-Auth-Token: string
 ```
 
 ```ts
-X-User-Id?: string
+X-User-Id: string
 ```
 
 #### Responses
@@ -336,11 +336,11 @@ Updates user with the specified `userId`
 #### Headers
 
 ```ts
-X-Auth-Token?: string
+X-Auth-Token: string
 ```
 
 ```ts
-X-User-Id?: string
+X-User-Id: string
 ```
 
 #### RequestBody
