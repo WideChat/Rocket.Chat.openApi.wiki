@@ -6,17 +6,19 @@
 
 | Method | Path | Description |
 | --- | --- | --- |
-| GET | [/users](#getusers) | Get All Users |
+| GET | [/users](#getusers) |  |
 | POST | [/users](#postusers) | Create New User |
-| DELETE | [/users/{userId}](#deleteusersuserid) | Delete user |
-| GET | [/users/{userId}](#getusersuserid) | Get User |
-| PUT | [/users/{userId}](#putusersuserid) | Update User |
+| DELETE | [/users/{userId}](#deleteusersuserid) |  |
+| GET | [/users/{userId}](#getusersuserid) |  |
+| PUT | [/users/{userId}](#putusersuserid) |  |
 
 ## Reference Table
 
 | Name | Path | Description |
 | --- | --- | --- |
 | User | [#/components/schemas/User](#componentsschemasuser) |  |
+| X-Auth-Token | [#/components/securitySchemes/X-Auth-Token](#componentssecurityschemesx-auth-token) |  |
+| X-User-Id | [#/components/securitySchemes/X-User-Id](#componentssecurityschemesx-user-id) |  |
 
 ## Path Details
 
@@ -402,4 +404,14 @@ Updates user with the specified `userId`
   }
   success: boolean
 }
+```
+
+### #/components/securitySchemes/X-Auth-Token
+
+```ts
+```
+
+### #/components/securitySchemes/X-User-Id
+
+```ts
 ```
