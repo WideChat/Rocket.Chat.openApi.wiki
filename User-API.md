@@ -33,6 +33,16 @@ Get All Users
 Returns list of all user accounts.  
 
 
+#### Headers
+
+```ts
+X-Auth-Token?: string
+```
+
+```ts
+X-User-Id?: string
+```
+
 #### Responses
 
 - 200 OK
@@ -75,6 +85,8 @@ Returns list of all user accounts.
 }[]
 ```
 
+- parameters undefined
+
 ***
 
 ### [POST]/users
@@ -84,6 +96,16 @@ Create New User
 
 - Description  
 Create a new user.
+
+#### Headers
+
+```ts
+X-Auth-Token?: string
+```
+
+```ts
+X-User-Id?: string
+```
 
 #### RequestBody
 
@@ -199,6 +221,16 @@ Delete User
 - Description  
 Deletes user with the specified `userId`
 
+#### Headers
+
+```ts
+X-Auth-Token?: string
+```
+
+```ts
+X-User-Id?: string
+```
+
 #### Responses
 
 - 200 OK
@@ -220,6 +252,16 @@ Get User
 
 - Description  
 Returns user with specified `userId`.
+
+#### Headers
+
+```ts
+X-Auth-Token?: string
+```
+
+```ts
+X-User-Id?: string
+```
 
 #### Responses
 
@@ -290,6 +332,16 @@ Update User
 
 - Description  
 Updates user with the specified `userId`
+
+#### Headers
+
+```ts
+X-Auth-Token?: string
+```
+
+```ts
+X-User-Id?: string
+```
 
 #### RequestBody
 
